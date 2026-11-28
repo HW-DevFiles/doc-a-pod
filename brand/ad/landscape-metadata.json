@@ -1,0 +1,15 @@
+{
+  "format": {
+    "duration": "24.0",
+    "size": "9777827"
+  },
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 1920,
+      "height": 1080,
+      "decoded_frames": 720,
+      "r_frame_rate": "30/1"
+    }
+  ]
+}

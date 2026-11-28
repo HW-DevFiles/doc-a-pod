@@ -1,0 +1,14 @@
+{
+  "model": "gpt_image_2_6",
+  "prompt": "Photorealistic original education app advertising still, vertical 9:16. Entirely fictional adult Black woman age 24 with short natural curls cream knit sweater from reference, seated in same warm sunlit generic library at oak study table. Intimate over-the-shoulder composition of her using an unbranded smartphone, screen naturally angled toward her, her face soft focus in upper background, open notebook and printed research paper on table. Two hands only with anatomically natural fingers. Phone large and centered, physically plausible portrait display. Screen is a clean hunter green #355E3B app player with accent green #2E8B57, white exact title 'Doc-a-Pod', smaller exact host line 'Maya + Leo', single waveform, round green play button. No extra illegible text. Premium natural light commercial photo, realistic skin, subtle grain, uncluttered frame, shallow depth of field. No celebrity, real-person likeness, university name, device logos or other brands. Candid use, not posing phone to camera. Preserve wardrobe and library continuity.",
+  "aspect_ratio": "9:16",
+  "quality": "medium",
+  "resolution": "2k",
+  "count": 1,
+  "medias": [
+    {
+      "role": "image_references",
+      "value": "6c053468-a1e4-4b69-ad98-6449a3629196"
+    }
+  ]
+}

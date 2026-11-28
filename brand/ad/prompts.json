@@ -1,0 +1,107 @@
+{
+  "cast": {
+    "model": "gpt_image_2_6",
+    "prompt": "Photoreal cinematic still for an original educational app commercial. Four entirely fictional adult university students aged 22-26, diverse Black woman with short natural curls wearing cream knit, East Asian man with glasses in hunter green overshirt, South Asian woman with long dark hair in sage cardigan, white man with wavy brown hair in neutral shirt. They study naturally together at an oak library table beside tall softly glowing windows, generic bookshelves in background, no recognizable campus, no real people. Warm late afternoon natural light, soft skin texture, shallow depth of field, restrained premium commercial photography, 50mm lens. They look at notebooks and unbranded laptop, never camera. Generic laptop has dark hunter green screen with simple green podcast interface, no external logos. Four people arranged close together within central 55 percent of landscape frame, medium wide intimate candid composition safe for vertical crop. A research paper and open notebooks on table. No brand logos except Doc-a-Pod if text visible, no university signage, no watermark, no celebrity likeness. Realistic anatomy and hands.",
+    "aspect_ratio": "16:9",
+    "quality": "medium",
+    "resolution": "2k"
+  },
+  "clips": [
+    {
+      "model": "magi_2",
+      "prompt": "Original premium live-action style educational app commercial. Entirely fictional adult students age 22-26, same four people, wardrobe, oak library table and warm window light as reference image. Black woman short natural curls cream knit, East Asian man glasses hunter green overshirt, South Asian woman long dark hair sage cardigan, white man wavy brown hair neutral shirt. Natural candid study moment, nobody looks at camera. Shallow depth of field, clean uncluttered framing, warm realistic skin, subtle slow deliberate camera motion. No real people, university names or insignia, no celebrities, no recognizable device branding. Generic devices only. Palette green #2E8B57 and hunter green #355E3B. Silent, no speech, no music, no captions or floating text. Natural hands, believable physical interaction. Medium-wide slow push in on all four studying a printed research paper and open notebooks. A laptop angled toward them, understated hunter green screen. Establish a quiet shared study session. Keep faces and table action near center.",
+      "duration": 5,
+      "resolution": "1080p",
+      "generate_audio": false,
+      "aspect_ratio": "16:9",
+      "count": 1,
+      "medias": [
+        {
+          "role": "image_references",
+          "value": "6c053468-a1e4-4b69-ad98-6449a3629196"
+        }
+      ],
+      "enhance_prompt": false
+    },
+    {
+      "model": "magi_2",
+      "prompt": "Original premium live-action style educational app commercial. Entirely fictional adult students age 22-26, same four people, wardrobe, oak library table and warm window light as reference image. Black woman short natural curls cream knit, East Asian man glasses hunter green overshirt, South Asian woman long dark hair sage cardigan, white man wavy brown hair neutral shirt. Natural candid study moment, nobody looks at camera. Shallow depth of field, clean uncluttered framing, warm realistic skin, subtle slow deliberate camera motion. No real people, university names or insignia, no celebrities, no recognizable device branding. Generic devices only. Palette green #2E8B57 and hunter green #355E3B. Silent, no speech, no music, no captions or floating text. Natural hands, believable physical interaction. Over shoulder close view of the East Asian adult man using an unbranded laptop at the same library table. He selects a PDF and clicks Upload once on a clean hunter green web app labeled Doc-a-Pod, green button. Two adult friends softly defocused behind. Screen is physically facing its user, keyboard visible; no miraculous instant transformation. Single calm continuous shot. Keep screen central and large.",
+      "duration": 5,
+      "resolution": "1080p",
+      "generate_audio": false,
+      "aspect_ratio": "16:9",
+      "count": 1,
+      "medias": [
+        {
+          "role": "image_references",
+          "value": "6c053468-a1e4-4b69-ad98-6449a3629196"
+        }
+      ],
+      "enhance_prompt": false
+    },
+    {
+      "model": "magi_2",
+      "prompt": "Original premium live-action style educational app commercial. Entirely fictional adult students age 22-26, same four people, wardrobe, oak library table and warm window light as reference image. Black woman short natural curls cream knit, East Asian man glasses hunter green overshirt, South Asian woman long dark hair sage cardigan, white man wavy brown hair neutral shirt. Natural candid study moment, nobody looks at camera. Shallow depth of field, clean uncluttered framing, warm realistic skin, subtle slow deliberate camera motion. No real people, university names or insignia, no celebrities, no recognizable device branding. Generic devices only. Palette green #2E8B57 and hunter green #355E3B. Silent, no speech, no music, no captions or floating text. Natural hands, believable physical interaction. Macro insert of an unbranded smartphone held upright by the Black adult woman at the oak library table. Hunter green Doc-a-Pod podcast player with simple waveform, Maya + Leo label and a green play button. Her thumb taps play once, subtle waveform starts moving. Soft natural window reflections. One hand holds phone, other thumb presses central play control. Screen faces camera naturally over shoulder, not presented to viewer. Phone central and readable.",
+      "duration": 5,
+      "resolution": "1080p",
+      "generate_audio": false,
+      "aspect_ratio": "16:9",
+      "count": 1,
+      "medias": [
+        {
+          "role": "image_references",
+          "value": "6c053468-a1e4-4b69-ad98-6449a3629196"
+        }
+      ],
+      "enhance_prompt": false
+    },
+    {
+      "model": "magi_2",
+      "prompt": "Original premium live-action style educational app commercial. Entirely fictional adult students age 22-26, same four people, wardrobe, oak library table and warm window light as reference image. Black woman short natural curls cream knit, East Asian man glasses hunter green overshirt, South Asian woman long dark hair sage cardigan, white man wavy brown hair neutral shirt. Natural candid study moment, nobody looks at camera. Shallow depth of field, clean uncluttered framing, warm realistic skin, subtle slow deliberate camera motion. No real people, university names or insignia, no celebrities, no recognizable device branding. Generic devices only. Palette green #2E8B57 and hunter green #355E3B. Silent, no speech, no music, no captions or floating text. Natural hands, believable physical interaction. Intimate medium two-shot of the Black adult woman and South Asian adult woman from reference, sitting side by side at the library table. Each already wears one small plain wired earbud connected by white cable toward a generic phone on table. They quietly listen, then exchange a small smile. Hands rest on notebooks; no passing objects. Slow lateral camera drift, faces centered together.",
+      "duration": 5,
+      "resolution": "1080p",
+      "generate_audio": false,
+      "aspect_ratio": "16:9",
+      "count": 1,
+      "medias": [
+        {
+          "role": "image_references",
+          "value": "6c053468-a1e4-4b69-ad98-6449a3629196"
+        }
+      ],
+      "enhance_prompt": false
+    },
+    {
+      "model": "magi_2",
+      "prompt": "Original premium live-action style educational app commercial. Entirely fictional adult students age 22-26, same four people, wardrobe, oak library table and warm window light as reference image. Black woman short natural curls cream knit, East Asian man glasses hunter green overshirt, South Asian woman long dark hair sage cardigan, white man wavy brown hair neutral shirt. Natural candid study moment, nobody looks at camera. Shallow depth of field, clean uncluttered framing, warm realistic skin, subtle slow deliberate camera motion. No real people, university names or insignia, no celebrities, no recognizable device branding. Generic devices only. Palette green #2E8B57 and hunter green #355E3B. Silent, no speech, no music, no captions or floating text. Natural hands, believable physical interaction. Close view at library table: Black adult woman with plain earbud in one ear writes a short note with a pen in open notebook while an adult friend points to a line of the research paper beside it. Focus rack from moving pen to attentive face. Gentle credible writing motion. Quiet concentration rather than exaggerated reaction.",
+      "duration": 5,
+      "resolution": "1080p",
+      "generate_audio": false,
+      "aspect_ratio": "16:9",
+      "count": 1,
+      "medias": [
+        {
+          "role": "image_references",
+          "value": "6c053468-a1e4-4b69-ad98-6449a3629196"
+        }
+      ],
+      "enhance_prompt": false
+    },
+    {
+      "model": "magi_2",
+      "prompt": "Original premium live-action style educational app commercial. Entirely fictional adult students age 22-26, same four people, wardrobe, oak library table and warm window light as reference image. Black woman short natural curls cream knit, East Asian man glasses hunter green overshirt, South Asian woman long dark hair sage cardigan, white man wavy brown hair neutral shirt. Natural candid study moment, nobody looks at camera. Shallow depth of field, clean uncluttered framing, warm realistic skin, subtle slow deliberate camera motion. No real people, university names or insignia, no celebrities, no recognizable device branding. Generic devices only. Palette green #2E8B57 and hunter green #355E3B. Silent, no speech, no music, no captions or floating text. Natural hands, believable physical interaction. Medium-wide group at same oak library table, all four fictional adult students naturally lean toward paper and notebook after listening. East Asian man wearing hunter green gently nods, South Asian woman gives small smile of recognition. Unbranded laptop and phone remain on table. Slow pull back in warm window light, premium natural photographic realism. No speaking or performance to camera.",
+      "duration": 5,
+      "resolution": "1080p",
+      "generate_audio": false,
+      "aspect_ratio": "16:9",
+      "count": 1,
+      "medias": [
+        {
+          "role": "image_references",
+          "value": "6c053468-a1e4-4b69-ad98-6449a3629196"
+        }
+      ],
+      "enhance_prompt": false
+    }
+  ]
+}
