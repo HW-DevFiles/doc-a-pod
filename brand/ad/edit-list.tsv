@@ -1,0 +1,8 @@
+order	start	end	source_job_id	source_in	source_out	picture
+1	0.0	3.5	40e52af6-ed5b-4f3c-a10d-5491ab870dc4	0.5	4.0	Group establishing shot
+2	3.5	7.0	da4392dd-06c4-4b1e-902e-06cfab927025	0.5	4.0	Research paper upload
+3	7.0	10.5	498c7d8c-4d32-434c-9dd9-ba40ce81e3cb	0.5	4.0	Phone podcast player
+4	10.5	14.0	9180f354-43ed-4d2b-b386-68ec67b58381	0.5	4.0	Shared listening
+5	14.0	17.5	a2db0821-8626-450e-9205-bf6ff3c8b6b9	0.5	4.0	Writing notes
+6	17.5	21.0	03db7188-2a6d-4388-bf6e-fa20be70c50a	0.5	4.0	Group recognition
+7	21.0	24.0	end-card	0.0	3.0	Doc-a-Pod / A paper. A conversation.
