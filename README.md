@@ -108,9 +108,13 @@ There are intentionally no accounts. Anyone who can reach this app's address can
 npm run dev       # restart on server edits
 npm run check     # syntax checks and all tests
 npm test          # Node's test runner, no paid service or model downloads
+npx playwright install chromium webkit   # once, for the browser tests
+npm run test:e2e  # Playwright browser tests, Chromium desktop and WebKit iPhone profile
 ```
 
 CI uses Node 22 and runs the same check. Tests execute real selectable-text PDF extraction, upload/page/text rejection, exact 5,000-word boundaries, script shape, full-source chunk coverage, both script switches, distinct voice routing, ElevenLabs secret handling, WAV stitching/timestamps, HTTP upload-to-library flow, ranged playback, retry/deletion, and restart recovery. Kokoro and Ollama adapters use mocks in CI; demo tones support deterministic end-to-end coverage.
+
+The Playwright suite in `e2e/` starts the real server for each test in demo mode on a free port with a temporary `DATA_DIR`; a local stand-in replaces Ollama where a test needs a held or failing job. It drives uploads of PDF, text, and Markdown papers, script and audio playback, downloads, the library across restarts, retry and delete, every upload error, the 10-page cap, the three-episode queue, cross-origin and host-name rejections, console errors, and axe accessibility checks. The WebKit iPhone profile approximates iPhone Safari; it does not replace a check on a real phone. CI runs it after `npm run check`.
 
 Implementation: `src/extract.js` reads sources; `script.js` writes and validates dialogue; `voice.js` records and joins PCM; `worker.js` runs expensive work away from HTTP; `app.js` serves the API and PWA; `store.js` persists the library. The frontend is plain HTML/CSS/JavaScript with native audio controls.
 

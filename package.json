@@ -10,7 +10,8 @@
     "start": "node --env-file-if-exists=.env src/server.js",
     "dev": "node --watch --env-file-if-exists=.env src/server.js",
     "test": "node --test test/*.test.js",
-    "check": "node --check src/server.js && node --check public/app.js && npm test"
+    "check": "node --check src/server.js && node --check public/app.js && npm test",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@huggingface/transformers": "^3.5.1",
@@ -18,5 +19,9 @@
     "kokoro-js": "^1.2.1",
     "multer": "^2.0.2",
     "pdfjs-dist": "^5.4.394"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.1"
   }
 }

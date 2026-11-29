@@ -77,7 +77,8 @@ export async function createApp(config) {
     if (req.query.download === '1') res.attachment('doc-a-pod.wav');
     res.type('wav').sendFile(path.join(store.folder(req.params.id), 'episode.wav'));
   });
-  const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: LIMITS.uploadBytes, files: 1, fields: 3, fieldSize: 200 } });
+  // Browsers send UTF-8 filenames; multer would otherwise decode them as Latin-1.
+  const upload = multer({ storage: multer.memoryStorage(), defParamCharset: 'utf8', limits: { fileSize: LIMITS.uploadBytes, files: 1, fields: 3, fieldSize: 200 } });
   app.post('/api/episodes', (req, _res, next) => pending() >= 3 ? next(new UserError('The queue is full (3 episodes). Wait for an episode to finish.', 429)) : next(), upload.single('paper'), async (req, res) => {
     if (!req.file) throw new UserError('Choose a research paper first.');
     if (!/\.(pdf|txt|md|markdown)$/i.test(req.file.originalname)) throw new UserError('Choose a PDF, .txt, or Markdown file.');

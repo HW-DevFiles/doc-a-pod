@@ -1,12 +1,13 @@
 const $ = selector => document.querySelector(selector);
 const el = (tag, text, className) => { const node = document.createElement(tag); if (text !== undefined) node.textContent = text; if (className) node.className = className; return node; };
-let selectedId = null, detailSignature = '', listSignature = '', refreshing = false;
+let selectedId = null, detailSignature = '', listSignature = '', refreshing = false, offline = false, errorShownAt = 0;
 async function api(url, options = {}) {
   const response = await fetch(url, { ...options, headers: { 'X-Docapod': '1', ...options.headers } });
   if (!response.ok) { const data = await response.json().catch(() => ({})); throw new Error(data.error || 'The app could not complete this request.'); }
   return response.status === 204 ? null : response.json();
 }
 function showError(selector, message) { $(selector).textContent = message || ''; $(selector).hidden = !message; }
+function actionError(message) { errorShownAt = message ? Date.now() : 0; showError('#connection-error', message); }
 function providerNote() {
   const voice = $('#voice-provider').value, script = $('#script-provider').value;
   const notes = [];
@@ -47,7 +48,7 @@ function renderList(episodes) {
     const mark = el('span', '≋', 'episode-mark'); mark.setAttribute('aria-hidden', 'true');
     const body = el('span'); body.append(el('strong', episode.title), el('small', `${new Date(episode.createdAt).toLocaleDateString()} · ${episode.voiceProvider === 'demo' ? 'Test tones' : episode.voiceProvider === 'kokoro' ? 'Local voices' : 'ElevenLabs'}${episode.pages ? ` · ${episode.pages} page${episode.pages === 1 ? '' : 's'}` : ''}`));
     button.append(mark, body, el('span', { queued: 'Queued', working: 'Creating', ready: 'Ready', failed: 'Needs attention' }[episode.status], `badge ${episode.status}`));
-    button.addEventListener('click', () => { if (selectedId !== episode.id) { selectedId = episode.id; detailSignature = ''; } refresh(); });
+    button.addEventListener('click', () => { if (selectedId !== episode.id) { selectedId = episode.id; detailSignature = ''; actionError(''); } refresh(); });
     return button;
   }));
 }
@@ -61,7 +62,7 @@ async function renderDetail(episode) {
   if (episode.script?.warning) detail.append(el('p', episode.script.warning, 'notice'));
   if (episode.voiceProvider === 'demo') detail.append(el('p', 'This is a test recording with alternating tones, not spoken audio. Select Kokoro for a real podcast.', 'notice'));
   if (episode.status === 'ready') {
-    const audio = el('audio'); audio.controls = true; audio.preload = 'metadata'; audio.src = `/api/episodes/${episode.id}/audio`; audio.setAttribute('aria-label', episode.title); detail.append(audio);
+    const audio = el('audio'); audio.controls = true; audio.preload = 'metadata'; audio.src = `/api/episodes/${episode.id}/audio`; audio.setAttribute('aria-label', episode.title); audio.onplay = () => { if (errorShownAt) actionError(''); }; detail.append(audio);
   } else {
     const progress = el('p', episode.message, episode.status === 'failed' ? 'error' : 'progress-message'); progress.setAttribute('role', 'status'); detail.append(progress);
   }
@@ -78,17 +79,18 @@ async function renderDetail(episode) {
     const retry = el('button', 'Retry episode', 'quiet');
     retry.onclick = async () => {
       if (episode.voiceProvider === 'elevenlabs' && !confirm('Retrying will resend the script to ElevenLabs and may incur charges. Continue?')) return;
-      retry.disabled = true;
+      retry.disabled = true; actionError('');
       try { await api(`/api/episodes/${episode.id}/retry`, { method: 'POST' }); await refresh(); }
-      catch (error) { showError('#connection-error', error.message); retry.disabled = false; }
+      catch (error) { actionError(error.message); retry.disabled = false; }
     }; actions.append(retry);
   }
   if (['ready', 'failed'].includes(episode.status)) {
     const remove = el('button', 'Delete', 'quiet delete');
     remove.onclick = async () => {
       if (!confirm('Delete this episode, script, and uploaded paper from this Mac?')) return;
+      actionError('');
       try { await api(`/api/episodes/${episode.id}`, { method: 'DELETE' }); selectedId = null; detailSignature = ''; await refresh(); }
-      catch (error) { showError('#connection-error', error.message); }
+      catch (error) { actionError(error.message); }
     }; actions.append(remove);
   }
   detail.append(actions);
@@ -100,7 +102,7 @@ async function renderDetail(episode) {
       const row = el('div', undefined, 'script-line'); row.append(el('div', line.host[0], `avatar ${line.host.toLowerCase()}`));
       const content = el('div'); content.append(el('strong', line.host), el('p', line.text));
       if (episode.audio?.timeline[index]) {
-        const seek = el('button', 'Listen from here'); seek.onclick = () => { const audio = detail.querySelector('audio'); audio.currentTime = episode.audio.timeline[index].start; audio.play().catch(() => showError('#connection-error', 'Tap the audio player to start playback.')); }; content.append(seek);
+        const seek = el('button', 'Listen from here'); seek.onclick = () => { const audio = detail.querySelector('audio'); audio.currentTime = episode.audio.timeline[index].start; audio.play().catch(() => actionError('Tap the audio player to start playback.')); }; content.append(seek);
       }
       row.append(content); detail.append(row);
     });
@@ -111,12 +113,13 @@ async function refresh() {
   refreshing = true;
   try {
     const episodes = await api('/api/episodes');
-    if (!episodes.some(e => e.id === selectedId)) { selectedId = episodes[0]?.id || null; detailSignature = ''; }
+    if (!episodes.some(e => e.id === selectedId)) { selectedId = episodes[0]?.id || null; detailSignature = ''; actionError(''); }
     renderList(episodes);
     if (selectedId) await renderDetail(await api(`/api/episodes/${selectedId}`));
     else $('#episode-detail').hidden = true;
-    showError('#connection-error', '');
-  } catch (error) { showError('#connection-error', `Cannot reach the Mac. Keep the app running and check your connection. ${error.message}`); }
+    // Action errors stay readable across a few polls before clearing.
+    if (offline || (errorShownAt && Date.now() - errorShownAt >= 8000)) { offline = false; actionError(''); }
+  } catch (error) { offline = true; errorShownAt = 0; showError('#connection-error', `Cannot reach the Mac. Keep the app running and check your connection. ${error.message}`); }
   finally { refreshing = false; }
 }
 $('#refresh').onclick = refresh;
